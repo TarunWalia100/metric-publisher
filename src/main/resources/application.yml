@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: metrics-publisher
+
+# InfluxDB Configuration
+influxdb:
+  url: http://localhost:8086
+  token: g12BGXaPTfQBwEo7b0Q-uUXw14TDEBMDAsWtCldvHZyRjUh8jjm0KRYs5bgk_ObFPrUSEtpfRF4C6FwuutG8zQ==  # Replace with your actual token from setup
+  org: tk                       # Your organization name
+  bucket: bkt-1               # Your bucket name
+
+# Metrics Collection Configuration
+metrics:
+  collection:
+    enabled: true
+    interval-seconds: 5            # Push metrics every 5 seconds
+  host:
+    name: server-1                 # This server's hostname
+    region: us-west-2
+    environment: production
+    service: api-gateway
+
+# Logging
+logging:
+  level:
+    com.example.metrics: DEBUG
+    com.influxdb: INFO
